@@ -1,0 +1,280 @@
+DAY COMPUTATION 
+
+SUBNETTING|CIDR|
+
+
+
+@D1core
+config t
+vlan 25
+ name GOOGLECLOUD
+ exit
+Int vlan 25
+ no shut
+ ip add 10.0.32.1 255.255.224.0
+ip dhcp excluded-add 10.0.32.1 10.0.32.100
+ip dhcp pool GOOGLECLOUD.COM
+ network 10.0.32.0 255.255.224.0
+ default-router 10.0.32.1
+ domain-name GOOGLECLOUD.COM
+ dns-server 10.92.1.10
+ option 150 ip 10.92.100.8
+end
+
+@A1access
+conf t
+ Int e0/0
+  swi access vlan 25
+  do sh vlan brief
+ end
+ 
+ 
+PC1
+
+conf t
+ Int e0/0
+ no shut
+ ip add dhcp
+ do bp
+end
+
+---------------------------------------
+
+CIDR| SUBNETTING| 
+
+
+PNG
+
+@D1core
+config t
+vlan 26
+ name PNG.COM
+ exit
+Int vlan 26
+ no shut
+ ip add 10.0.16.1 255.255.240.0
+ip dhcp excluded-add 10.0.16.1 10.0.16.100
+ip dhcp pool PNG.COM
+ network 10.0.16.0 255.255.240.0
+ default-router 10.0.16.1
+ domain-name PNG.COM
+ dns-server 10.92.1.10
+ option 150 ip 10.92.100.8
+end
+
+@A2access
+conf t
+ Int e1/0
+  swi access vlan 26
+  do sh vlan brief
+ end
+ 
+ 
+PC2
+
+conf t
+ Int e1/0
+ no shut
+ ip add dhcp
+ do bp
+end
+
+
+--------------------------------
+
+TELUSNOC
+
+
+@D1core
+config t
+vlan 27
+ name TELUSNOC
+ exit
+Int vlan 27
+ no shut
+ ip add 10.0.0.65 255.255.255.192
+ip dhcp excluded-add 10.0.0.65 10.0.0.69
+ip dhcp pool TELUSNOC
+ network 10.0.0.64 255.255.255.192
+ default-router 10.0.0.65
+ domain-name TELUSNOC
+ dns-server 10.92.1.10
+ option 150 ip 10.92.100.8
+end
+
+@D2Core
+conf t
+ Int e1/0
+  swi access vlan 27
+  do sh vlan brief
+ end
+ 
+ 
+S2
+
+conf t
+ Int e1/0
+ no shut
+ ip add dhcp
+ do bp
+end
+
+-----------------------------
+
+create 
+HUAWEIPH.COM
+
+
+@D1core
+config t
+vlan 168
+ name HUAWEIPH.COM
+ exit
+Int vlan 168
+ no shut
+ ip add 10.0.8.1 255.255.248.0
+ip dhcp excluded-add 10.0.8.1 10.0.8.100
+ip dhcp pool HUAWEIPH.COM
+ network 10.0.8.0 255.255.248.0
+ default-router 10.0.8.1
+ domain-name HUAWEIPH.COM
+ dns-server 10.92.1.10
+ option 150 ip 10.92.100.8
+end
+
+@A1access
+conf t
+ Int e0/0
+  swi access vlan 168
+  do sh vlan brief
+ end
+ 
+ 
+PC1
+
+conf t
+ Int e0/0
+ no shut
+ ip add dhcp
+ do bp
+end
+
+-----------------------
+
+
+
+PADCOR
+
+@D1core
+config t
+vlan 88
+ name PADCOR.COM
+ exit
+Int vlan 88
+ no shut
+ ip add 10.0.4.1 255.255.252.0
+ip dhcp excluded-add 10.0.4.1 10.0.4.100
+ip dhcp pool PADCOR.COM
+ network 10.0.4.0 255.255.252.0
+ default-router 10.0.4.1
+ domain-name PADCOR.COM
+ dns-server 10.92.1.10
+ option 150 ip 10.92.100.8
+end
+
+@A2access
+conf t
+ Int e1/0
+  swi access vlan 88
+  do sh vlan brief
+ end
+ 
+ 
+PC2
+
+conf t
+ Int e1/0
+ no shut
+ ip add dhcp
+ do bp
+end
+----------------------------
+
+EQUAL Networking | SUBNETTING via Network 
+Use Value
+
+Q&A1access
+
+Subnet for 8 office using the available IP add space of 192.168.1.0/25. Max the number of hosts
+
+Covert (via Subnet) = 3 bits
+add to original = /25 +3 bits = /28 (4th, 16i)
+Ipasoksi16isa4th multiple times (8times)
+1st = 192.168.1.0/28
+2nd = 192.168.1.16/28
+3rd = 192.168.1.32/28
+4th = 192.168.1.48/28
+5th = 192.168.1.64/28
+6th = 192.168.1.80/28
+7th = 192.168.1.96/28
+8th = 192.168.1.112/28
+
+Subnet for 32 office using the available IP add space of 10.0.0.0/16. Max the number of hosts. Give me the 3rd office
+
+32 = 5bit
+16+5 =21 ( 3rd, 8i)
+Ipasoksi8isa3rd multiple times (32times)
+
+10.0.0.0/21
+10.0.8.0/21
+10.0.16.0/21
+10.0.24.0/21
+
+
+10.0.16.0/21
+1st IP (+1 from Net):10.0.16.1
+Last IP(+1 from broadcast): 10.0.23.254
+Broadcast: 10.0.23.255
+NOT:10.0.24.0/21
+
+--------------
+
+!@R1 
+conf t
+ int e1/0
+  ip add 10.0.16.1 255.255.248.0
+  no shut
+  end
+  
+!@R2
+conf t
+ int e1/2
+  ip add 10.0.23.254 255.255.248.0
+  no shut
+  end
+  
+---------------------
+
+Subnet for 70 offices using the available IP add space of 172.16.0.0/16. Max the number of hosts. Give me the 3rd office
+
+C: 70 = 7 bits
+A: 16+7= 23 (3rd, 2i)
+I: 172.16.2.0/23
+
+172.16.0.0/23
+172.16.2.0/23
+172.16.4.0/23
+172.16.6.0/23
+172.16.10.0/23
+
+
+4th: 
+Network: 172.16.6.0/23
+1st: 172.16.6.1
+Last: 172.16.7.254
+BC: 172.16.7.255
+NOT: 172.16.8.0/23
+
+------------------------------------
+
+
