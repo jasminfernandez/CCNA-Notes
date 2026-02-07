@@ -1,3 +1,10 @@
+
+VMWare
+RST Hayup Lab
+UN: root
+PW: C1sc0123
+
+
 conf t
 monitor session 1 source interface fa0/5,fa0/7
 monitor session 1 destination interface fa0/01
@@ -50,4 +57,5 @@ DHCP
 D - Discover >>> Broadcast
 O - Offer >>> Unicast
 R - Request >>> Broadcast
+
 A - Acknowlendge  >>> Unicast
