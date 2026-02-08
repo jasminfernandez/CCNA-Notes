@@ -1,0 +1,1207 @@
+Zero Touch Day Config Alto - search and learn
+Claude Code
+
+Distance
+STATIC 1
+EIGRP 90
+OSPF 110
+EBGP 20
+IBGP 200
+ISIS 115
+RIP 120
+---------------------
+
+CMD Ping -6 ipv6 add
+
+ping -6 fe80:000a:000b:000c:0000:0000:0000:a123
+
+fe80:a:b:c::a123 
+------------
+fe80:0000:000b:000c:0000:0000:0000:a123
+fe80:0:b:c::a123
+
+128 bits - IPV6
+
+0000 - 16bits
+-----------------
+
+0-f
+
+F-1111
+E-1110
+D-1100
+
+
+0-0000
+1-
+
+---------------- 
+8421
+a-10
+b-11
+c-12
+d-13
+e-14
+f-15
+
+until 15 only
+15 = 0 carry 1
+
+---------
+
+
+1. 000a:000c:0000:0000:0000:0000:0000:0000/64 =
+	
+2. 0000:0000:0000:0000:0000:0000:0000:0000/0 = 
+			
+3. fe80:0000:0000:0000:000a:0000:0000:000f/64 =
+	
+4. 2002:6500:0000:3000:0000:0000:0000:0000/64 = 
+	
+5. 0000:0000:0000:0000:0000:0000:0000:0001/128 = 
+	
+6. ff00:0000:0000:beef:a00a:0aa0:0000:0000/8 = 
+
+-----------------------------------
+
+Rivan_Day3
+
+
+_Network Connectivity (NA).md
+
+
+CSI: HOST, DEVICES, USERS, PCS, ROUTRES
+CAI: convert-add-ipasok = SUBNETS,OFFIE,SITES, MAXIMIZE
+
+
+1.) fec0:aabb:fafa:dada::/64 subnet to 16 offices/subnets:
+C to 2r: 32 = 2r_ 5 bit
+Add to: /647 + /5 =/69
+Ipasok:
+
+
+
+8421 8421 8421 8421
+xxxx x
+
+0 0 0 0 = 0000
+0800
+1000
+1800
+2000
+2800
+
+--------------
+
+
+ fec0:aabb:fafa:dada::/64 subnet to 512 offices/subnets:
+
+
+C to 2r: 32 = 2r_ 9 bit
+Add to: /647 + /5 =/69
+Ipasok:
+
+8421 8421 8421 8421
+xxxx xxxx x
+
+0000
+0080
+0100
+0180
+0200
+0280
+0300
+0380
+
+
+fec0:aabb:fafa:dada::/64 subnet to 512 offices/subnets:
+
+
+C to 2r: 512 = 2r_ 12 bit
+Add to: /64 + /5 =/69
+Ipasok:
+
+8421 8421 8421 8421
+xxxx xxxx xxxx
+
+
+0000
+0010
+0020
+0030
+0040
+
+fec0:aabb:fafa:dada::/64 subnet to 128 offices/subnets:
+8421 8421 8421 8421
+xxxx xxx
+
+0000
+0200
+0400
+0600
+0800
+0a00
+0c00
+0e00
+1000
+
+
+fec0:aabb:fafa:dada::/64 subnet to 8 offices/subnets:
+8421 8421 8421 8421
+
+C to 2r: 8 = 2r_ 3 bit
+Add to: /64 + /3 =/67
+Ipasok:
+8421 8421 8421 8421
+xxx
+
+0000
+2000
+4000
+6000
+8000
+a000
+c000
+e000
+1000
+
+
+
+--------------------------------
+
+examlab1
+#48-61 - Day5
+
+
+cafe:cafe:cafe::/48 subnet 512 subnet
+convert 512 = 9 bts
+48+9 = 57
+
+8421 8421 8421 8421
+xxxx xxxx x
+
+0000
+0080
+0100
+0180
+0200
+0280
+0300
+
+
+config t
+ipv6 unicast-routing
+int lo 1
+ ipv6 add cafe:cafe:cafe:0000::f/57
+int lo 2
+ ipv6 add cafe:cafe:cafe:0080::f/57
+int lo 3
+ ipv6 add cafe:cafe:cafe:0100::f/57
+int lo 4
+ ipv6 add cafe:cafe:cafe:0180::f/57
+int lo 5
+ ipv6 add cafe:cafe:cafe:0200::f/57
+int lo 6
+ ipv6 add cafe:cafe:cafe:0280::f/57
+ do sh ipv6 int brief
+
+
+
+
+examlab1
+bebe:baba:caca:dada::/64 subnet to 32 subnet
+
+31 = 5 bits
+64+5 =69
+
+8421 8421 8421 8421
+xxxx x
+
+0000
+0800
+1000
+1800
+2000
+2800
+
+config t
+ipv6 unicast-routing
+int lo 1
+ ipv6 add bebe:baba:caca:dada:0000::a/69
+int lo 2
+ ipv6 add bebe:baba:caca:dada:0800::a/69
+int lo 3
+ ipv6 add bebe:baba:caca:dada:1000::a/69
+int lo 4
+ ipv6 add bebe:baba:caca:dada:1800::a/69
+int lo 5
+ ipv6 add bebe:baba:caca:dada:2000::a/69
+
+------------------------
+
+Routing Table:
+
+Windows
+CMD
+route print
+
+Linux
+netstat -rn
+trace route 8.8.8.8
+
+Cisco: show ip route
+
+Palo Alto: show routintg route
+
+Arista:
+
+Fortinet:
+
+Juniper:
+
+
+-----------------
+
+/30 - slash is prefix
+
+MR. BODDS = 
+MPLS
+
+Network prefix = 
+Network Host =
+
+
+--------------------
+
+Static and Default route
+
+!@P1
+
+config t
+ip route 10.2.2.0 255.255.255.0 10.2.1.1 1
+ip route 10.2.2.0 255.255.255.0 10.2.1.2 5
+ip route 192.168.1.128 255.255.255.244 10.2.1.1 1
+ip route 192.168.1.128 255.255.255.244 10.2.1.2 5
+!!dahil endpoint default route
+
+ip route 0.0.0.0 0.0.0.0 10.2.1.1 1
+ip route 0.0.0.0 0.0.0.0 10.2.1.2 5
+show run | inc route
+show ip route
+
+------ CORE4 BABA
+
+config t
+no logging console
+enable secret pass
+Interface vlan 1
+no shut
+ip add 10.92.1.4 255.255.255.0
+router eigrp 100
+network 10.0.0.0
+router ospf 1
+network 0.0.0.0 255.255.255.255 areaq 0
+router bgp 1
+network 10.0.0.0
+end
+
+----------------------
+
+!@R4
+
+conf t 
+ int e3/3
+ no shut
+ ip add dhcp
+ ip ospf 1 area 0
+ exit
+router eigrp 100
+ network 208.8.8.0 0.0.0.255
+ end
+
+search and open VM net8 in wireshark
+search ospf || eigrp || bgp in wireshark
+
+-----------------------
+
+Github>>> 
+Day 3
+
+
+
+Github
+_Network Connectivity (NA).md
+-edit
+-1188  Dynamic Routing
+
+-1214
+Steps in configuring EIGRP
+1. Decide on an ASN (autonomous System number)
+2. Determine Connected Networks
+3. Advertise
+
+
+@d1
+show ip route | inc C
+
+config t
+ router eigrp 100
+  no auto-summary
+  network 10.1.4.4 0.0.0.3
+  network 10.2.1.0 0.0.0.255
+  network 10.2.2.0 0.0.0.255
+  network 192.168.1.128 0.0.0.31
+end
+
+
+
+
+How to figure out the connected routes to D2
+
+
+--------------
+
+Find the network
+
+10.1.4.10/30
+
+1st step is Rivan Format
+
+/30 = 4th, 4i
+10.1.4.X *30
+
+10.1.4.0
+10.1.4.4
+10.1.4.8- Network ni 10.1.4.10
+10.1.4.12
+
+Vlan 100
+192.168.1.130/27
+
+1. Convert
+27 = 4th, 32i
+
+2.Magbilang
+192.168.1.X*27
+0
+32
+64
+96
+128-Network Vlan 100
+160
+
+
+VLAN 10.2.1.2/24
+
+24 3rd, 1i
+10.2.0.0
+10.2.1.0 -network
+10.2.2.0
+
+1074-1081
+
+!@D2
+conf t
+ router eigrp 100
+  no auto-summary
+  network 10.1.4.8 0.0.0.3
+  network 10.2.1.0 0.0.0.255
+  network 10.2.2.0 0.0.0.255
+  network 192.168.1.128 0.0.0.31
+  end
+
+-------------
+
+
+!@R4
+conf t
+ router eigrp 100
+  no auto-summary
+  network 10.1.4.8 0.0.0.3
+  network 10.1.4.4 0.0.0.3
+  end
+
+
+----
+
+D1
+
+show ip eigrp neighbors
+
+-----------------------
+
+R4- CISCO ASA (Firewall)
+R3- PALO ALTO
+R2 - FORTINET
+R1- FIREPOWER
+
+OSPF - It has multi vendor devices, (cisco, fotinet, firepower, 
+EIGRP - ALL CISCO devices
+
+-----
+
+1482-1488
+
+!@R3
+conf t
+ router ospf 1
+  router-id 3.3.3.3
+  network 3.3.3.3 0.0.0.0 area 0
+  network 10.1.1.8 0.0.0.3 area 0
+  network 10.1.1.4 0.0.0.3 area 0
+  end
+
+
+
+------------------
+
+ADVERTISING OSPF
+
+### 🎯 Excercise 12: Configure OSPF on R4 with the following settings:
+- Process ID must be 1
+- Advertise all connected routes that belong to OSPF area 0
+- All of R4's interface belongs to Area 0
+- Set R4's router id for OSPF as its loopback 4 IP
+
+!@R4
+conf t
+ router ospf 1
+  router-id 4.4.4.4
+  network 10.1.1.8  0.0.0.3 area 0
+  network 4.4.4.4  0.0.0.0 area 0
+  end
+
+
+
+conf t
+ router ospf 1
+  router-id 4.4.4.4
+  network 4.4.4.4 0.0.0.0 area 0
+  network 10.1.1.8 0.0.0.3 area 0
+  end
+
+------------------
+
+
+!@R1
+conf t
+ router ospf 1
+  router-id 1.1.1.1
+  exit
+ int lo1
+  ip ospf 1 area 0
+  exit
+ int e1/0
+  ip ospf 1 area 0
+  end
+
+show ip route ospf
+Gateway of last resort is not set
+
+      1.0.0.0/32 is subnetted, 1 subnets
+C        1.1.1.1 is directly connected, Loopback1
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/11] via 10.1.1.2, 00:00:04, Ethernet1/0  ----110 distance /11 -Cost
+      3.0.0.0/32 is subnetted, 1 subnets
+O        3.3.3.3 [110/21] via 10.1.1.2, 00:00:04, Ethernet1/0
+      4.0.0.0/32 is subnetted, 1 subnets
+O        4.4.4.4 [110/31] via 10.1.1.2, 00:00:04, Ethernet1/0
+      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C        10.1.1.0/30 is directly connected, Ethernet1/0
+ --More-- 
+
+
+show int e1/0
+
+COST = Computation
+EIGRPc- Bandwidth and delay
+
+
+!@R4
+conf t
+ int lo4
+  shut
+  end
+
+
+R1
+show ip ospf neighbor
+
+DR- all route will pass to DR and will organize and will send type 2 LSA
+
+show ip ospf database
+show ip route ospf 
+
+>>clear ip ospf process
+
+- Type 1 LSA - (__O__) Router LSA : Router info - Area Zero
+- Type 2 LSA - (__O__) Network LSA : via DR/BDR Network Routes - Area Zero
+
+- Type 3 LSA - (__O IA__) Summary LSA
+- Type 5 LSA - (__O E2__) AS-External LSA
+
+
+---------------------
+### OSPF States
+D: __Down__ - The initial state where no hello packets have been received from a neighbor  
+
+<br>
+
+I: __Init__ - A hello packet has been received from a neighbor, but that neighbor's Router ID was not included in the hello packet, indicating a lack of bidirectional communication  
+
+<br>
+
+T: __Two-way__ - Bidirectional communication is established, as both routers have received each other's Router IDs in hello packets. DR/BDR Election occurs.  
+
+<br>
+
+E: __Exstart__ - Routers determine who will be the master and who will be the slave for the upcoming database exchange. The router with the higher Router ID becomes the master and begins the exchange of Database Description (DBD) packets, synchronizing sequence numbers.  
+
+<br>
+
+E: __Exchange__ - Routers exchange DBD packets to describe their Link State Databases (LSDBs). They compare the contents and identify any missing link-state information  
+
+<br>
+
+L: __Loading__ - Routers request the missing link-state information by sending Link-State Requests (LSRs). They then receive Link-State Updates (LSUs) and acknowledge them with Link-State Acknowledgements (LSAs)  
+
+<br>
+
+F: __Full__ - the LSDBs are fully synchronized and identical between the adjacent routers. The routers have all the necessary information to form a complete network map and are ready to share routing data  
+
+
+----------------------------
+
+R4 will become dash (-)
+R1 will be Drother
+
+### OSPF Network Types and Priorities.
+### 🎯 Excercise 14: Ensure R3 is the DR for all its connected networks by completing the following tasks:
+- Eliminate the need for a DR/BDR election between R4 & R3
+- Configure R1 to be ineligible to become a DR/BDR
+- Configure R2 with the highest priority on its e1/2 interface.
+
+~~~
+!@R4
+conf t
+ int e1/2
+  ip ospf network point-to-point
+  end
+~~~
+
+~~~
+!@R3
+conf t
+ int e1/2
+  ip ospf network point-to-point
+  end
+~~~
+
+~~~
+!@R2
+conf t
+ int e1/2
+  ip ospf priority 255
+  end
+~~~
+
+~~~
+!@R1
+conf t
+ int e1/0
+  ip ospf priority 0
+  end
+
+
+255 - highest prio number
+0 - doesnt want to be DR
+
+-------------
+to Share route, they should be are adjacent
+----------------------
+
+conf t
+ int e1/2
+  no ip ospf network point-to-point
+  end
+show ip ospf neighbor
+clear ip ospf process
+yes
+
+
+R4- to advertise
+conf t
+int lo4
+no shut
+
+
+
+---why r4 and r3 are not sharing route
+show ip ospf int e1/2
+R4 network tyope\: point to pint
+r3: broadcast
+
+
+-----------
+
+update the R3 ot point to point
+
+1906-1912
+
+!@R3
+conf t
+ int e1/2
+  ip ospf network point-to-point
+  end
+show ip ospf neighbor
+clear ip ospf process
+yes
+
+----------------
+
+OSPF
+HELLO PACKET
+Router ID
+Area ID
+Subnet Mask
+Authentication type
+Hello Interval 10
+Dead Interval 40
+Designated router
+Bcakup Designated router
+
+----------------
+error
+If they have mismatch hello or dead interval
+
+---------------
+1967
+### OSPF Passive-Interface
+Configure loopback interfaces to not send hello packets
+
+
+!@R1
+conf t
+ router ospf 1
+  passive-interface lo1
+  end
+~~~
+
+~~~
+!@R2
+conf t
+ router ospf 1
+  passive-interface lo2
+  end
+~~~
+
+~~~
+!@R3
+conf t
+ router ospf 1
+  passive-interface lo3
+  end
+~~~
+
+~~~
+!@R4
+conf t
+ router ospf 1
+  passive-interface lo4
+  end
+
+-------------------
+
+D1 
+
+show ip route
+
+----------------
+
+
+| Legend | Routing Protocol | Administrative Distance | Metric |
+| ---    | ---              | ---                     | ---    |
+| C      | Connected        |  0                      |        |
+| S      | Static           |  1                      |        |
+| D      | EIGRP            |  90                     |        |
+| D EX   | External EIGRP   |  170                    |        |
+| O      | OSPF             |  110                    |        |
+| O E2   | External T5 OSPF |  110                    |        |
+
+
+show ip ospf | inc band
+
+----------------------
+sample: R2 has other network, from external
+IA- extrenal
+
+
+conf t
+ int lo8
+  ip add 10.10.8.1 255.255.255.0
+  ip ospf 1 area 12
+ int lo9
+  ip add 10.10.9.1 255.255.255.0
+  ip ospf 1 area 12
+ int lo10
+  ip add 10.10.10.1 255.255.255.0
+  ip ospf 1 area 12
+ int lo11
+  ip add 10.10.11.1 255.255.255.0
+  ip ospf 1 area 12
+ int lo33
+  ip add 10.10.33.1 255.255.255.128
+  ip ospf 1 area 12
+ int lo34
+  ip add 10.10.33.129 255.255.255.128
+  ip ospf 1 area 12
+ int lo35
+  ip add 10.10.34.1 255.255.255.128
+  ip ospf 1 area 12
+ int lo36
+  ip add 10.10.34.129 255.255.255.128
+  ip ospf 1 area 12
+  exit
+ router ospf 1
+  passive-interface lo8
+  passive-interface lo9
+  passive-interface lo10
+  passive-interface lo11
+  passive-interface lo33
+  passive-interface lo34
+  passive-interface lo35
+  passive-interface lo36
+  end
+
+
+---------------
+
+
+O IA     10.10.8.1/32 [110/11] via 10.1.1.2, 00:02:37, Ethernet1/0
+O IA     10.10.9.1/32 [110/11] via 10.1.1.2, 00:02:37, Ethernet1/0
+O IA     10.10.10.1/32 [110/11] via 10.1.1.2, 00:02:37, Ethernet1/0
+O IA     10.10.11.1/32 [110/11] via 10.1.1.2, 00:02:37, Ethernet1/0
+
+
+
+Steps to summarize routes for OSPF
+1. Determine the octet in which the Networks increment.
+10.10.8.0
+10.10.9.0
+10.10.10.0
+10.10.11.0
+
+= 3rd Octet
+
+<br>
+
+2. From the specified octet, find the difference between the first network (8) and the last (11).  
+11 - 8 = 3
+4
+<br>
+
+3. Pick an i that can aggregate all the routes  
+3rd 4i
+
+<br>
+
+4. Determine the new slash based on the chosen i (4i) and the octet (3rd) where the networks increments.
+(3rd Octet, 4i) = /22
+
+<br>
+
+5. Finally, apply the new CIDR (/22) to the lowest network (10.10.8.0). Then, find the network.
+= 10.10.8.0/22
+
+<br>
+
+----------------------------------
+
+!@R2
+
+conf t
+ router ospf 1
+  area 12 range 10.10.8.0 255.255.252.0
+end
+  
+
+conf t
+ router ospf 1
+  no area 12 range 10.10.8.0 255.255.252.0
+  end
+
+conf t
+ int lo7
+  ip add 10.10.7.1 255.255.255.255
+  ip ospf 1 area 12
+  end
+
+
+-------------
+
+O IA 10.10.7.1/32 [110/11] via 10.1.1.2, 00:00:03, Ethernet1/0
+O IA     10.10.8.1/32 [110/11] via 10.1.1.2, 00:01:47, Ethernet1/0
+O IA     10.10.9.1/32 [110/11] via 10.1.1.2, 00:01:47, Ethernet1/0
+O IA     10.10.10.1/32 [110/11] via 10.1.1.2, 00:01:47, Ethernet1/0
+
+10.10.7.1/32
+10.10.8.1/32
+10.10.9.1/32
+10.10.10.1/32
+10.10.11.1/32
+
+1)3rd octet changes
+2)11 - 7 = 4
+3)16i
+
+R2
+conf t
+ router ospf 1
+  no area 12 range 10.10.0.0 255.255.240.0
+  end
+
+
+-------------------------
+
+O IA     10.10.33.1/32 [110/11] via 10.1.1.2, 00:18:24, Ethernet1/0
+O IA     10.10.33.129/32 [110/11] via 10.1.1.2, 00:18:24, Ethernet1/0
+O IA     10.10.34.1/32 [110/11] via 10.1.1.2, 00:18:24, Ethernet1/0
+O IA     10.10.34.129/32 [110/11] via 10.1.1.2, 00:18:24, Ethernet1/0
+
+10.10.33.1
+10.10.33.129
+10.10.34.1
+10.10.34.129
+
+
+3rd Octet
+34-33=1
+2i -not visible
+
+
+
+10.10.32.0
+10.10.34.0
+10.10.36.0
+
+
+4i
+10.10.32.0/22 4i 3rd
+10.10.36.0
+
+
+R2
+conf t
+ router ospf 1
+  area 12 range 10.10.32.0 255.255.252.0
+  end
+
+
+!@R2
+conf t
+ router ospf 1
+  no area 12 range 10.10.8.0 255.255.252.0
+  no area 12 range 10.10.32.0 255.255.252.0
+  end
+
+
+-----------------------------
+
+BGP- need a peer
+
+ASN _autonomous system number
+
+No Hello Packets
+
+!@S1
+conf t 
+ int e1/0 
+  no shut
+  ip add 69.69.69.1 255.255.255.0
+  exit
+ router bgp 11
+  neighbor  69.69.69.2 remote-as 12
+  network 69.69.69.0 mask 255.255.255.0
+  end
+
+!@D1
+conf t
+ int e3/3
+ no sw
+ no shut
+ ip add dhc
+ exit
+monitor session 1 source interface e1/0
+monitor session 1 destination int e3/3
+end
+---------
+
+once posteed the previosu screpit for D1
+
+conf t
+ int e1/0
+ no switchport
+ ip add 69.69.69.2 255.255.255.0
+ no shut
+ exit
+ router bgp 12
+  neighbor  69.69.69.1 remote-as 12
+  network 69.69.69.0 mask 255.255.255.0
+  end
+
+
+vmnet15
+N - notification
+o - open message
+K - Keep alive
+U - update
+
+
+******How to configure BGP **********
+
+
+
+!@R1
+conf t
+ router bgp 1
+  bgp log-neighbor-changes
+   neighbor 208.8.8.4 remote-as 45
+   neighbor 207.7.7.2 remote-as 2
+   neighbor 209.9.9.3 remote-as 3
+   address-family ipv4
+	neighbor 208.8.8.4 activate
+    neighbor 207.7.7.2 activate
+    neighbor 209.9.9.3 activate
+    network 207.7.7.0 mask 255.255.255.0
+    network 208.8.8.0 mask 255.255.255.0
+    network 209.9.9.0 mask 255.255.255.0
+    end
+
+
+!@I1 - CONVERGE
+conf t
+ router bgp 45
+  bgp log-neighbor-changes
+  neighbor 24.2.4.2 remote-as 2
+  neighbor 45.4.5.5 remote-as 45
+  neighbor 208.8.8.1 remote-as 1
+  address-family ipv4
+   neighbor 24.2.4.2 activate
+   neighbor 45.4.5.5 activate
+   neighbor 208.8.8.1 activate
+   network 208.8.8.0 mask 255.255.255.0
+   network 24.2.4.0 mask 255.255.255.0
+   network 44.44.44.44 mask 255.255.255.255
+   network 45.4.5.0 mask 255.255.255.0
+   end
+
+
+!@I3 - GLOBE
+conf t
+ router bgp 3
+  bgp log-neighbor-changes
+  neighbor 32.3.2.2 remote-as 2
+  neighbor 35.3.5.5 remote-as 45
+  neighbor 209.9.9.1 remote-as 1
+  address-family ipv4
+   neighbor 32.3.2.2 activate
+   neighbor 35.3.5.5 activate
+   neighbor 209.9.9.1 activate
+   network 209.9.9.0 mask 255.255.255.0
+   network 32.3.2.0 mask 255.255.255.0
+   network 33.33.33.33 mask 255.255.255.255
+   network 35.3.5.0 mask 255.255.255.0
+   end
+
+
+!@I4 - GOOGLE
+config t
+ router bgp 45
+  bgp log-neighbor-changes
+  neighbor 25.2.5.2 remote-as 2
+  neighbor 35.3.5.3 remote-as 3
+  neighbor 45.4.5.4 remote-as 45
+  address-family ipv4
+   neighbor 25.2.5.2 activate
+   neighbor 35.3.5.3 activate
+   neighbor 45.4.5.4 activate
+   network 8.8.8.8 mask 255.255.255.255
+   network 55.55.55.55 mask 255.255.255.255
+   network 25.2.5.0 mask 255.255.255.0
+   network 35.3.5.0 mask 255.255.255.0
+   network 45.4.5.0 mask 255.255.255.0
+   end
+
+-------------
+
+!@R1
+
+ int range e1/1-3
+  ip nat outside
+  exit
+ int e1/0
+  ip nat inside
+  end
+
+!@R1
+
+conf t
+ access-list 1 permit 10.0.0.0 0.255.255.255
+ access-list 1 permit 172.16.0.0 0.15.255.255
+ access-list 1 permit 192.168.0.0 0.0.255.255
+ end
+
+slow ip route | inc L
+
+Step 3: Configure desired NAT
+
+### Static NAT or 1:1
+~~~
+!@R1
+conf t
+ ip nat inside source static 10.1.1.2 209.9.9.2 
+ ip nat inside source static 10.1.1.6 209.9.9.3
+ ip nat inside source static 10.1.1.10 209.9.9.4
+ end
+show ip nat translations
+~~~
+
+clear ip nat tranlation *
+
+---------------------------
+
+
+### 🎯 Exercise 19: Configure Static NAT for the following devices:
+
+(D1) 10.1.4.6 = 208.8.8.2
+(D2) 10.1.4.10 = 207.7.7.3
+
+~~~
+!@R1
+conf t
+ ip nat inside source static 10.1.4.6 208.8.8.2
+ ip nat inside source static 10.1.4.10 207.7.7.3
+ end 
+~~~
+
+show ip route
+P1- 10.2.1.101 207.7.7.201
+P2 -10.2.1.102 208.8.8.202
+S2 -10.2.2.133 209.9.9.203
+
+
+!@R1
+conf t
+ ip nat inside source static 10.2.1.101 207.7.7.201
+ ip nat inside source static 10.2.1.102 208.8.8.202
+ ip nat inside source static 10.2.2.133 209.9.9.203
+ end 
+
+------------------------
+
+
+Assignment
+
+traceroute 8.8.8.8
+
+-------------
+
+IPV6
+
+Configure 10 offices using 2001:db8::/78
+
+convert: 10 = 2r 4 bits
+add: /78 +4 = /82 (6th,1st,4i)
+
+
+1st: 2001:0bd8:0000:0000:0000:0000:0000:0000
+2nd: 2001:0bd8:0000:0000:0000:4000:0000:0000
+3rd: 2001:0bd8:0000:0000:0000:8000:0000:0000
+2001:bd8::8000:0:0/82
+4th: 2001:0bd8:0000:0000:0000:c000:0000:0000
+
+
+Using the 3rd Office/Subnet
+Assigned the IPV6 Ip on R4's e0/0
+Assigned the IPV6 Ip on I4/Google DNS e0/0
+
+!@R4 and I4
+conf t
+int e0/0
+ no shut
+ ipv6 add 2001:bd8::8000:0:0/82 eui-64
+ end
+show ipv6 int brief
+bp6
+
+
+3 ways to config 1pv6
+int = ipv6 autoconfig
+eui-64
+
+
+
+-----------------------------
+
+Configure 32 offices using 2001::/20
+
+32 = 5bit
+20+5= 25 (2nd, 3rd, 8i)
+
+2001:0000:0000:0000:0000:0000:0000:0000/25
+2001:0080:0000:0000:0000:0000:0000:0000/25
+2001:0100:0000:0000:0000:0000:0000:0000/25
+2001:100::/25
+
+
+Network: 2001:100::/25
+
+Using the 2nd offive
+First valid (+1): 2001:100::1/25
+Last Valid (-1): 2001:0100:0000:0001:FFFF:FFFF:FFFF:FF7F/64
+Anycast( last 128 Ip add): 
+2001:0100:0000:0001:FFFF:FFFF:FFFF:FF80/64
+2001:0100:0000:0001:FFFF:FFFF:FFFF:FFFF/64
+not network: 2001:180::/25
+
+
+!@R3
+conf t
+ int e0/0
+ no shut
+ ipv6 add 2001:0100:0000:0001:FFFF:FFFF:FFFF:FFFF/64
+ end
+
+
+!@R3
+conf t
+ int e0/0
+ no shut
+ ipv6 add 2001:0100:0000:0001:FFFF:FFFF:FFFF:FFFF/64
+ end
+
+
+
+Configure 12 offices using 2001::/90
+
+10 = 4 bits
+90+4 = 94 (6th, 4th, 4i)
+
+2001:0000:0000:0000:0000:0000:0000:0000/94
+2001:0000:0000:0000:0000:0004:0000:0000/94
+2001:0000:0000:0000:0000:0008:0000:0000/94
+2001:0000:0000:0000:0000:000c:0000:0000/94
+2001:0000:0000:0000:0000:0010:0000:0000/94
+
+
+
+2001:0000:0000:0000:0000:000c:0000:0000/94
+
+Network: 2001::8:0:0/94
+First valid (+1): 2001::8:0:1/94
+Last Valid (-1): 2001:0000:0000:0001:FFFF:FFFF:FFFF:FF7F/94
+Anycast( last 128 Ip add): 
+2001:0100:0000:0001:FFFF:FFFF:FFFF:FF80/94
+2001:0100:0000:0001:FFFF:FFFF:FFFF:FFFF/94
+not network: 2001::c:0:0/94
+
