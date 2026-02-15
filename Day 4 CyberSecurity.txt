@@ -1,0 +1,1080 @@
+CYBERSECUTIRY
+
+Github: ccna2/Day4-CyberSecurityCCNA.txt
+
+Public key for Cipher text
+
+Whireshark no public key
+Secure CRT - Public Key
+
+
+!@SNMPV3
+conf t
+snmp-server group zabbix v3 priv
+snmp-server user admin zabbix vs auth sha C1sc0123 priv aes C1sc0123
+
+HACKNG
+Serial-COM
+Corebaba
+
+
+conf t
+monitor session 1 source int fa0/3,fa0/5,fa0/5
+monitor session 1 destination int fa 0/1
+end
+
+
+conf t
+no monitor session 1
+
+---Hacking School---
+
+www.sti.edu.ph - cant ping due to sec
+
+
+
+-----------
+
+Ping is layer 3
+
+PS C:\Users\Administrator> nmap -v www.neu.edu.ph
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-02-15 10:44 Malay Peninsula Standard Time
+Initiating Ping Scan at 10:44
+Scanning www.neu.edu.ph (74.91.223.199) [4 ports]
+Completed Ping Scan at 10:44, 0.11s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 10:44
+Completed Parallel DNS resolution of 1 host. at 10:44, 0.10s elapsed
+Initiating SYN Stealth Scan at 10:44
+Scanning www.neu.edu.ph (74.91.223.199) [1000 ports]
+Discovered open port 993/tcp on 74.91.223.199
+Discovered open port 110/tcp on 74.91.223.199
+Discovered open port 3306/tcp on 74.91.223.199
+Discovered open port 22/tcp on 74.91.223.199
+Discovered open port 80/tcp on 74.91.223.199
+Discovered open port 53/tcp on 74.91.223.199
+Discovered open port 143/tcp on 74.91.223.199
+Discovered open port 443/tcp on 74.91.223.199
+Discovered open port 995/tcp on 74.91.223.199
+Discovered open port 587/tcp on 74.91.223.199
+Discovered open port 111/tcp on 74.91.223.199
+Discovered open port 21/tcp on 74.91.223.199
+Discovered open port 465/tcp on 74.91.223.199
+
+
+----------------
+
+The NIST Cybersecurity Framework Book
+
+--------------------
+
+PENTEST (PENETRATION)
+CMD
+
+
+nmap -sP 10.22.1.0/24
+
+New tab
+nmap -sP 10.22.100.0/24
+
+ping www.dpwh.gov.ph to get IP
+nmap -sP 45.60.157.0/24
+
+nmap -v >>cmd to show all the open ports 
+
+nmap -v 10.22.1.10
+------------------------
+
+The most popular Ports
+
+
+Microsoft Windows [Version 10.0.26100.4652]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Administrator>nmap -v 10.22.1.10
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-02-15 10:58 Malay Peninsula Standard Time
+Initiating Ping Scan at 10:58
+Scanning 10.22.1.10 [4 ports]
+Completed Ping Scan at 10:58, 0.00s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 10:58
+Completed Parallel DNS resolution of 1 host. at 10:58, 0.01s elapsed
+Initiating SYN Stealth Scan at 10:58
+Scanning 10.22.1.10 [1000 ports]
+Discovered open port 445/tcp on 10.22.1.10
+Discovered open port 443/tcp on 10.22.1.10
+Discovered open port 587/tcp on 10.22.1.10
+Discovered open port 139/tcp on 10.22.1.10
+Discovered open port 143/tcp on 10.22.1.10
+Discovered open port 25/tcp on 10.22.1.10
+Discovered open port 53/tcp on 10.22.1.10
+Discovered open port 135/tcp on 10.22.1.10
+Discovered open port 22/tcp on 10.22.1.10
+Discovered open port 110/tcp on 10.22.1.10
+Discovered open port 3389/tcp on 10.22.1.10
+Discovered open port 80/tcp on 10.22.1.10
+Discovered open port 5985/tcp on 10.22.1.10
+Discovered open port 8099/tcp on 10.22.1.10
+Discovered open port 3000/tcp on 10.22.1.10
+Discovered open port 2222/tcp on 10.22.1.10
+Discovered open port 2200/tcp on 10.22.1.10
+Discovered open port 903/tcp on 10.22.1.10
+Completed SYN Stealth Scan at 10:58, 0.42s elapsed (1000 total ports)
+Nmap scan report for 10.22.1.10
+Host is up (0.0041s latency).
+Not shown: 982 closed tcp ports (reset)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+25/tcp   open  smtp
+53/tcp   open  domain
+80/tcp   open  http
+110/tcp  open  pop3
+135/tcp  open  msrpc
+139/tcp  open  netbios-ssn
+143/tcp  open  imap
+443/tcp  open  https
+445/tcp  open  microsoft-ds
+587/tcp  open  submission
+903/tcp  open  iss-console-mgr
+2200/tcp open  ici
+2222/tcp open  EtherNetIP-1
+3000/tcp open  ppp
+3389/tcp open  ms-wbt-server
+5985/tcp open  wsman
+8099/tcp open  unknown
+
+Read data files from: C:\Program Files (x86)\Nmap
+Nmap done: 1 IP address (1 host up) scanned in 1.56 seconds
+           Raw packets sent: 1005 (44.180KB) | Rcvd: 1002 (40.128KB)
+
+
+---------
+
+MITRE. Org
+
+attack mitre
+cmd
+
+Initial access : 139 open
+
+Execute attack on port 139:
+
+net use x: /delete
+
+C:\Users\Administrator>net use x: /delete
+The network connection could not be found. - means malinis
+
+
+PERSISTENCE
+net use \\10.22.1.10\ipc$ 
+
+C:\Users\Administrator>net use \\10.22.1.10\ipc$
+The command completed successfully.
+
+
+PRIVILEGE ESCALATION:
+
+
+net use x: \\10.22.1.10\c$
+C:\Users\Administrator>net use x: \\10.22.1.10\c$
+The command completed successfully.
+
+
+C:\Users\Administrator>x:
+
+X:\>
+X:\>mkdir PUMASOKAKOsaWetBacksMO-Jasmin
+
+X:\>net use x: /delete
+
+------------------------------------
+
+Github ccna2/Day4-CyberSecurityCCNA.txt
+
+
+
+Blue Team (Protector)
+
+VMWare
+File>open VMs> _RivanVMs
+Open: Csr1000V
+C:\Users\Administrator\Documents\Virtual Machines\CiscoFW
+small
+name:CiscoFW
+UN: admin
+PW: pass
+
+3 interface
+outside internet, inside int, DMZ
+
+Click the 1St 2PC icon on the lower right
+double click on the icon:
+select the Network adapters
+Network adapter: NAT
+Network adapter 2: VMNET 2
+Network adapter 3: VMNET 3
+
+
+Login to VMWare: Cisco FW
+
+UN: admin
+PW: pass
+
+Control g
+
+en
+pass
+
+
+copy cmd from Github 53-73 then paste on VMWare
+to paste in VMWare >>>> Edit>paste
+
+
+CONFIG T
+no logging console
+Int Gi 2
+no shut
+ip add 192.168.102.11 255.255.255.0
+!@telnet use secureCRT: telnet 192.168.108.5
+!in SEcureCRT, Paste This:
+config t
+IP ROUTE 0.0.0.0  0.0.0.0 208.8.8.2
+ip name-server 8.8.8.8 1.1.1.1
+ip domain lookup
+int gi 1
+no shut
+ip add 208.8.8.11 255.255.255.0
+int gi 3
+no shut
+ip add 192.168.103.11 255.255.255.0
+line vty 0 14
+ transport input all
+ exec-timeout 0 0
+do sh ip int brief
+end
+
+
+1. Go to Secure CRT  Ethernet 2 IP
+
+2. Telnet: ip of (use the Ethernet 2 IP)
+
+Browser: CISCO GUI
+https://192.168.102.11/webui/#/threatDefense
+Configuration  Security  Threat Defense
+
+----------------
+
+Access FW using GUI - work
+ USING CMD - Cisco exam
+
+-------------------
+
+AI Powered FW:
+
+-----------------------
+
+
+
++
+How to block all porn site. (BLUE TEAM)
+
+77-96
+
+paste it to Cisco CMD on secure CRT
+
+config t
+NO ip access-list standard NOPORN
+ip access-list standard NOPORN
+DENY 66.254.0.0 0.0.255.255
+deny 161.49.0.0 0.0.255.255
+DENY 104.21.0.0 0.0.255.255
+DENY 68.235.0.0 0.0.255.255
+DENY 104.17.0.0 0.0.255.255
+DENY 88.208.0.0 0.0.255.255
+DENY 208.77.0.0 0.0.255.255
+DENY 172.67.0.0 0.0.255.255
+DENY 45.60.0.0 0.0.255.255
+Permit Any
+Int Gi 1
+ ip access-group NOPORN in
+end
+
+ping the porn website
+
+
+DPWH add to blcok list
+45.60.0.0 0.0.255.255
+
+Goberno: allow all Porn, for freedom of expression!
+config t
+Int gi 1
+ NO ip access-group NOPORN in
+end
+
+
+------------
+
+TOOLS
+Virus total - to check if websits has website virus
+MXTOOLBOX - check the blacklist
+
+enrtr the URl
+dpwh.gov.ph
+
+-----------
+
+to whitelist the site, just remove the IP and repaste the command
+
+config t
+NO ip access-list standard NOPORN
+ip access-list standard NOPORN
+DENY 66.254.0.0 0.0.255.255
+deny 161.49.0.0 0.0.255.255
+DENY 104.21.0.0 0.0.255.255
+DENY 68.235.0.0 0.0.255.255
+DENY 104.17.0.0 0.0.255.255
+DENY 88.208.0.0 0.0.255.255
+DENY 208.77.0.0 0.0.255.255
+DENY 172.67.0.0 0.0.255.255
+Permit Any
+Int Gi 1
+ ip access-group NOPORN in
+end
+
+
+----------------------
+
+Version 2 to blacklist websites ip add using old CISCO Router
+CISCO 2501
+
+config t
+no access-list 25
+access-list 25 DENY 66.254.0.0 0.0.255.255
+access-list 25 DENY 104.21.0.0 0.0.255.255
+access-list 25 DENY 68.235.0.0 0.0.255.255
+access-list 25 DENY 104.17.0.0 0.0.255.255
+access-list 25 DENY 88.208.0.0 0.0.255.255
+access-list 25 DENY 208.77.0.0 0.0.255.255
+access-list 25 DENY 172.67.0.0 0.0.255.255
+access-list 25 permit Any
+Int gi 1
+ ip access-group 25 in
+end
+
+
+
+Goberno: allow all Porn, for freedom of expression!
+config t
+int gi 1
+ NO ip access-group 25 in
+end
+
+
+-------------------------
+
+
+
+Task1.2: block admu.edu.ph, dlsu.edu.ph, ccp.edu.ph, ue.edu.ph
+
+ping www.dlsu.edu.ph 172.67.14.0   104.22.36.0
+ping www.ccp.edu.ph 50.6.160.0     
+ping www.feu.edu.ph 184.168.125.0  
+ping  www.ue.edu.ph 155.137.92.0  
+ping  www.rtu.edu.ph = 192.169.173.81
+
+
+
+config t
+NO ip access-list standard cutclass
+ip access-list standard cutclass
+DENY   172.66.161.211  0.0.255.255
+DENY   172.67.14.0  0.0.255.255
+DENY   104.20.42.0  0.0.255.255
+DENY   104.22.36.0  0.0.255.255
+DENY   50.6.160.0  0.0.255.255
+DENY   184.168.125.0  0.0.255.255
+DENY   155.137.92.0  0.0.255.255
+DENY   192.169.173.0  0.0.255.255
+Permit Any
+Int Gi 1
+ ip access-group cutclass in
+end
+
+
+config t
+int gi 1
+ NO ip access-group cutclass in
+end
+
+
+----------------------------
+
+Donwloaded crack app > crypto mining
+
+How to check if the SW has backdoor
+
+
+CMD show the open port
+CMD: netstat -ano
+
+CMD show the which port was used
+netstat -s -p tcp
+
+TCP is for 3 way handshakes
+
+
+get the ip and do geolocation
+
+https://www.iplocation.net/ip-lookup
+ipvoid.com
+
+
+-----------------------
+
+Assignment: Geolocate the ip
+
+
+Github
+
+YOUR COMPANY IS HAS VERY LOW INTERNET SPEED, BEC OF TORRENTS:
+www.thepiratebay.org   162.159.0.0     104.21.0.0
+www.limetorrents.com    172.67.0.0.   84.32.0.0
+www.freeanimeonline.com   76.223.0.0.  13.248.0.0.
+www.torlock2.com   104.21.0.0
+www.hentaisites.com 104.21.0.0   
+www.iptorrents.com  104.26.0.0.   95.211.0.0
+
+
+-----------------------
+
+
+
+ping 192.168.102.11
+nmap -v 192.168.102.11
+
+Discovered open port 80/tcp on 192.168.102.11
+Discovered open port 22/tcp on 192.168.102.11
+Discovered open port 443/tcp on 192.168.102.11
+Discovered open port 23/tcp on 192.168.102.11
+
+
+-------------------
+
+
+Line 276 - 302
+
+config t
+int Gi 3
+ no shut
+ ip add 192.168.103.11 255.255.255.0
+ ip add 192.168.103.10 255.255.255.0 Secondary
+service finger
+service tcp-small-servers
+service udp-small-servers
+ip dns server
+ip http server
+ip http secure-server
+telephony-service
+max-ephone 2
+max-dn 4
+ip source-address 192.168.103.11 port 2000
+voice service voip
+ allow-connections sip to sip
+ sip
+   registrar server expires max 600 min 60
+ voice register global
+  mode cme
+  source-address 192.168.103.11 port 5060
+  max-dn 12
+  max-pool 12
+!Make Ping EASY
+ip host bet10.com 192.168.103.10
+ip host bet11.com 192.168.103.11
+
+
+CMD>
+ping and nmap -v bet10 and bet11
+
+
+----------------------
+
+TASK1:
+Firewall Profile no.1: use ExtendedACL vs NamedExtendedAcl:
+ex.1: you are the Blue Team/SOC guys for pogo sites:
+ebet10.com open only http, https, ping:  80, 443, icmp
+ebet11.com open only dns, https, ssh     53, 443, 22 ==> 6 lines:
+  GOLDEN  FIREWALL FORMULA:  paloalto,fortinet,cisco,checkpoint.
+   protocol         hacker    victim       port
+tcp,udp,icmp,IP     Any      web310/11
+
+Line: 333-350
+
+
+
+SPLUNK>>>>sumbungan 
+
+Config t
+no ip access-list extended fpn1
+ip access-list extended fpn1
+!! protocol hacker  victim port
+permit tcp any host bet10.com eq 80
+permit tcp any host bet10.com eq 443
+permit icmp any host bet10.com
+permit tcp any host bet11.com eq 53
+permit tcp any host bet11.com eq 443
+permit tcp any host bet11.com eq 22
+Int Gi 3
+  ip access-group fpn1 in
+end
+
+Config t
+ip host ebet10.com 192.168.103.10
+ip host ebet11.com 192.168.103.11
+service timestamps log datetime
+service timestamps debug datetime
+logging 10.m.1.10
+logging trap 5
+
+
+REMOVE FIREWALL:
+CONfig t
+ Int Gi 3
+  NO ip access-group fpn1 in
+end
+ 
+
+
+-------------------
+
+Task 2: Create POLICY 2
+
+bet10.com allows/permits https:443,ssh:22
+
+bet11.com allows/permits sccp:2020, sip:5060, h323:1720
+
+conf t
+no ip access-list extended POLICY2
+ip access-list extended POLICY2
+permit tcp any host bet10.com eq 443
+permit tcp any host bet10.com eq 22
+permit tcp any host bet11.com eq 2000
+permit tcp any host bet11.com eq 5060
+permit tcp any host bet11.com eq 1720
+
+Int Gi 3
+  ip access-group POLICY2 in
+end
+
+
+
+REMOVE FIREWALL:
+CONfig t
+ Int Gi 3
+  NO ip access-group POLICY2 in
+end
+
+
+--------------------------------
+
+POLICY3
+bet10.com allows/permits https:443,SSH:22
+bet11.com allows/permits https:443. dns
+
+
+conf t
+no ip access-list extended POLICY3
+ip access-list extended POLICY3
+permit tcp any host bet10.com eq 443
+permit tcp any host bet10.com eq 22
+permit tcp any host bet11.com eq 443
+permit tcp any host bet11.com eq 53
+Int Gi 3
+  ip access-group POLICY3 in
+end
+
+
+REMOVE FIREWALL:
+CONfig t
+ Int Gi 3
+  NO ip access-group POLICY3 in
+end
+
+---------------------------------
+
+NETWORK ADDRESS TRANSLATION (NAT) - basic
+PORT ADDRESS TRANSLATION (PAT) - advance
+
+VMWARe
+File> open >yVM.ova
+webapp1
+Network adapter (VMNet 3 -Host only)
+
+
+File> open >yVM.ova
+webapp2
+Network adapter (VMNet 3 -Host only)
+
+------------
+
+webapp1
+Github
+Line 542
+
+sudo su
+ifconfig eth0 192.168.103.21 netmask 255.255.255.0 up
+route add default gw 192.168.103.11
+ping 192.168.103.11
+
+VM>edit>paste
+
+GUI>
+ifconfig eth0 192.168.103.22 netmask 255.255.255.0 up
+route add default gw 192.168.103.11
+ping 192.168.103.11
+
+
+broase
+192.168.103.11
+
+192.168.103.21
+192.168.103.22
+
+
+
+----------------
+
+CREATING A WEB PROXY OR HIDING BEHIND NAT:
+NAT - IP ADD
+PAT - PORT #
+Line 611-624
+
+config t
+no access-list 8
+access-list 8 permit 192.168.103.21
+access-list 8 permit 192.168.103.22
+Int Gi 3
+ ip nat Inside
+Int gi 1
+ ip nat Outside
+IP Nat inside source static tcp 192.168.103.21 80 208.8.8.69 80
+IP Nat inside source static tcp 192.168.103.21 443 208.8.8.69 443
+IP Nat inside source static tcp 192.168.103.22 80 208.8.8.69 8080
+IP Nat inside source static tcp 192.168.103.22 443 208.8.8.69 8443
+IP nat inside source list 8 int gi 1 Overload
+end
+show ip nat translation
+
+Implement in Firewall
+------------------
+
+
+host file: C:\Windows\System32\drivers\etc
+
+
+ewtn.com
+ping ewtn.com
+
+host file> open with Notepad C++
+
+add
+208.8.8.69 kurakot.ph
+
+------------------
+
+SecCRT> show clock
+
+CMD: PS C:\Users\Administrator> ping time.google.com
+nmap -sU time.google.com
+
+
+Copy 647 - 652
+
+Configure R1-Fw to use time.google.com ntp server.
+config t
+ntp server time.google.com
+end
+sh ntp assoc
+sh ntp status
+show ntp associations detail
+
+
+show clock
+
+
+PS C:\Users\Administrator> PING sumbongsapangulo.ph
+Pinging sumbongsapangulo.ph [104.26.15.109] with 32 bytes of data:
+>>>> 109 is firewall ip
+
+------------------
+
+AUTOMATION >>>> AUTOMATION >>>> AUTOMATION
+
+https://github.com/rivancorp/devop/fork
+
+devop/ devOPCrarchCourse.txt
+
+Cisco has 4
+1 DATA Plane
+2.Control Plane
+3.Management Plane
+4 Orchestration Plane
+
+
+>>>CISCO URL on Browser
+
+SecCRT>>>>
+
+Line 16-47
+
+#Task1
+enable IOX:
+
+enableLinuxdockersinCSR1000v
+!!
+config t
+int gi 2
+no shut
+ip add 192.168.102.11 255.255.255.0
+line vty 0 14
+exec-timeout 0 0
+transport input all
+iox
+interface GigabitEthernet1
+ip address dhcp
+ip nat outside
+no shut
+exit
+!
+interface VirtualPortGroup0
+ip address 192.168.35.1 255.255.255.0
+ip nat inside
+exit
+!
+ip nat inside source list GS_NAT_ACL interface GigabitEthernet1 overload
+ip access-list standard GS_NAT_ACL
+permit 192.168.0.0 0.0.255.255
+!
+app-hosting appid guestshell
+ app-vnic gateway1 virtualportgroup 0 guest-interface 0
+    guest-ipaddress 192.168.35.3 netmask 255.255.255.0	
+	app-default-gateway 192.168.35.1  guest-interface 0 
+	name-server0 1.1.1.1
+ app-resource profile custom 
+   cpu 1500 
+   memory 512
+   persist-disk 1000
+end
+
+
+
+>>>> guestshell enable 
+ 
+
+
+DevOps> Docker container 
+
+4 CLONEs
+admin
+pass
+
+1st clone
+guestshell run bash
+
+2nd
+guestshell run python3
+
+
+CMD:
+nmap -v 8888
+
+Linux
+----------------------------
+
+nmap for linux and window, not cisco
+
+
+GNU Linux Docker
+line 1-5
+
+uname -a
+sudo su
+
+cd /etc/yum.repos.d/
+sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-*
+sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-*
+yum repolist
+yum update -y
+
+
+yum install - y nmap
+nmap -v 8888
+
+yum install - y vim
+history
+
+------------
+CISCFW Tab:
+sh ip int br 
+
+
+PYTHON Tab
+Line 74-82
+
+#!/usr/bin/env python
+import cli
+
+cmd1 = [
+    "show ip int brief",
+]
+
+for k in cmd1:
+    cli.executep(k)
+
+
+-------------
+Result:
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       208.8.8.121     YES DHCP   up                    up      
+GigabitEthernet2       192.168.102.11  YES manual up                    up      
+GigabitEthernet3       192.168.103.11  YES manual up                    up      
+VirtualPortGroup0      192.168.35.1    YES manual up                    up      
+
+---------------
+
+Line 110-130
+
+#!/usr/bin/env python
+import cli
+
+rob_cm = '''hostname CSRPYTHON
+'''
+
+cli.configurep(rob_cm)
+
+ex.5: Create 4 loopbacks:
+import cli
+
+cmd1 = '''hostname NETDEVOPS
+int loop 4
+ip add 4.4.4.4 255.255.255.255
+int loop 5
+ip add 5.5.5.5 255.255.255.255
+int loop 6
+ip add 6.6.6.6 255.255.255.255
+end
+'''
+cli.configurep(cmd1)
+
+pythi
+
+ctrl S =save
+ctrl X =exit
+
+
+
+--------------------
+
+Line 11-22
+
+open in notepad ++
+
+--------------------
+
+Linux tab
+
+yum install nano
+nano gawaloop.py >>> to create a file and open it as text nano
+
+
+----
+
+Line 119-130 sa python
+
+Python
+cmd1 = '''hostname NETDEVOPS
+int loop 4
+ip add 4.4.4.4 255.255.255.255
+int loop 5
+ip add 5.5.5.5 255.255.255.255
+int loop 6
+ip add 6.6.6.6 255.255.255.255
+end
+'''
+cli.configurep(cmd1)
+
+
+check Cisco FW:sh ip int br
+
+------------------------
+
+150-159
+
+import cli
+cmd3 = '''
+    ip dhcp pool MINILINUX
+    network 192.168.102.0 255.255.255.0
+    default-router 192.168.102.11
+    domain-name MINILINUX.COM
+    dns-server 8.8.8.8
+    END
+'''
+cli.configurep(cmd3)
+
+
+
+go to VM>webapp2
+LAN change VMnet2
+reboot
+
+ifconfig
+192.168.102.2
+
+--------------------------------
+
+
+
+Cisco DNA catalyst >>> network controller
+
+
+Github 163-170 RESTAPI
+
+config t
+ip http secure-server
+ip http authentication local
+restconf
+netconf-yang
+end
+
+
+>>>paste in CISCOFW
+
+
+Postman app> leading AI
+
+
+GITHUB: DOWNLOAD
+Cisco IOS-XE.postman_collection.json
+
+go to POSTMAN APP> import
+
+click on RESTCONF>>POST>>Body
+
+Go to CISCOFW secCRT>>> sh run
+
+it will show data
+
+YANG Data Model - way to structure data to be sent to other app
+
+View Rivan_Day1 --- Day1 Automation/view_restconf.txt - Line 30
+
+
+curl -k -u admin:pass -H "Accept: application/yang-data+json" https://192.168.102.11/restconf/data/ietf-interfaces:interfaces -o interfaces.json
+
+go to cmd>> 
+
+cd desktop
+
+curl -k -u admin:pass -H "Accept: application/yang-data+json" https://192.168.102.11/restconf/data/ietf-interfaces:interfaces -o interfaces.json
+
+
+-----------
+
+Go to desktop>> locate interfaces.json
+
+to add
+click on RESTCONF>>POST>>param
+auth>basic auth
+
+Auth tab
+UN:admin
+PW:pass
+
+Headers
+
+Body>> loopback
+
+
+    "ietf-interfaces:interface": {
+        "name": "Loopback7",
+        "description": "Configured by RESTCONF",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+            "address": [
+                {
+                    "ip": "7.7.7.7",
+                    "netmask": "255.255.255.255"
+                }
+            ]
+        }
+    }
+}
+
+
+https://192.168.102.11/restconf/data/ietf-interfaces:interfaces
+
+SecCRT: CISCOFW
+sh ip int br
+
+Wireshard VMNet2
+
+click on RESTCONF>>Get Operational State interfaces
+https://192.168.102.11/restconf/data/ietf-interfaces:interfaces
+Auth tab
+UN:admin
+PW:pass
+
+send
+
+---------------------------
+
+SDN -
+
+Control plane -snd controller
+DATA - move
+MGMT - GUI
+
+to push, it need to rest/
+
+North bound interface
+CONTROLLER
+
+North bound interface
+network devices
+
+
+
+
+----------------------------------
+POSTMAN
+
+
+to add loopback
+
+click on RESTCONF>>POST>>param
+auth>basic auth, add un:admin, PW; pass
+
+check header
+update the body
+
+
+
+{
+    "ietf-interfaces:interface": {
+        "name": "Loopback8",
+        "description": "Configured by RESTCONF",
+        "type": "iana-if-type:softwareLoopback",
+        "enabled": true,
+        "ietf-ip:ipv4": {
+            "address": [
+                {
+                    "ip": "8.8.8.8",
+                    "netmask": "255.255.255.255"
+                }
+            ]
+        }
+    }
+}
+
+
+-----------------------
+
+Assignment is addloopback 8.8.8.8
